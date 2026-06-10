@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry, My Shahzadi 👑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night-1: #1a060e;
+    --night-2: #380d1e;
+    --night-3: #561630;
+    --gold: #f0c75e;
+    --gold-deep: #d4a437;
+    --rose: #ff8fab;
+    --rose-soft: #ffc2d1;
+    --cream: #fff0f4;
+    --text: #f7dfe6;
+    --text-dim: #d9aebc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: linear-gradient(170deg, var(--night-1) 0%, var(--night-2) 40%, var(--night-3) 80%, #6b1c3c 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  @media (pointer: fine) {
+    body, body * { cursor: none !important; }
+  }
+
+  /* ================= ambient layers ================= */
+  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50%      { opacity: 0.9;  transform: scale(1.2); }
+  }
+  .bokeh {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(40px);
+    opacity: 0.35;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(40px, -50px) scale(1.15); }
+  }
+
+  .petal {
+    position: fixed;
+    top: -50px;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 80% 0 70% 10%;
+    opacity: 0.8;
+    will-change: transform;
+    box-shadow: 0 0 6px rgba(255, 143, 171, 0.35);
+  }
+
+  /* ================= cursor: pooh following her ================= */
+  #pooh-cursor {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+  }
+  #pooh-cursor .bear {
+    font-size: 27px;
+    filter: drop-shadow(0 0 10px rgba(240, 199, 94, 0.5));
+    transition: transform 0.25s ease;
+  }
+  #pooh-cursor .tag {
+    font-family: 'Caveat', cursive;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(26, 6, 14, 0.75);
+    border: 1px solid rgba(240, 199, 94, 0.5);
+    border-radius: 999px;
+    padding: 0 10px 2px;
+    margin-top: 2px;
+    white-space: nowrap;
+    box-shadow: 0 0 14px rgba(240, 199, 94, 0.25);
+  }
+  #pooh-cursor.over-button .bear { transform: scale(1.4) rotate(-10deg); }
+  #pooh-cursor.ring-mode .bear-emoji { display: none; }
+  #pooh-cursor.ring-mode .ring-emoji { display: inline; }
+  #pooh-cursor .ring-emoji { display: none; }
+  .touch #pooh-cursor, .touch #true-dot { display: none; }
+
+  #true-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(240, 199, 94, 0.9), 0 0 20px rgba(240, 199, 94, 0.5);
+  }
+
+  .trail-heart {
+    position: fixed;
+    z-index: 9990;
+    pointer-events: none;
+    animation: trailFade 2s ease-out forwards;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 0 6px rgba(255, 143, 171, 0.6));
+  }
+  @keyframes trailFade {
+    0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.6); }
+    100% { opacity: 0;    transform: translate(-50%, -130px) scale(1.15) rotate(15deg); }
+  }
+
+  #whisper {
+    position: fixed;
+    z-index: 9995;
+    pointer-events: none;
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(26, 6, 14, 0.85);
+    border: 1px solid rgba(240, 199, 94, 0.55);
+    padding: 2px 16px 5px;
+    border-radius: 999px;
+    box-shadow: 0 0 20px rgba(240, 199, 94, 0.3);
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.85);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    white-space: nowrap;
+  }
+  #whisper.show { opacity: 1; transform: translate(-50%, -135%) scale(1); }
+
+  .burst-word {
+    position: fixed;
+    z-index: 9992;
+    pointer-events: none;
+    font-family: 'Caveat', cursive;
+    font-weight: 600;
+    color: var(--rose-soft);
+    text-shadow: 0 0 12px rgba(255, 143, 171, 0.8);
+    white-space: nowrap;
+    will-change: transform, opacity;
+  }
+
+  /* ================= layout ================= */
+  section { position: relative; z-index: 3; }
+
+  /* ---- hero ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    gap: 10px;
+  }
+  .hero .crown {
+    font-size: 52px;
+    animation: floaty 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px rgba(240, 199, 94, 0.6));
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50%      { transform: translateY(-14px) rotate(4deg); }
+  }
+  .hero .pre {
+    font-style: italic;
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(58px, 11vw, 120px);
+    line-height: 1.15;
+    background: linear-gradient(120deg, #f7d98a 0%, var(--gold) 25%, #fff3cf 50%, var(--gold) 75%, #f7d98a 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 5s linear infinite;
+    filter: drop-shadow(0 0 30px rgba(240, 199, 94, 0.35));
+    padding: 0 10px 14px;
+  }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  .hero h2 {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(30px, 5vw, 48px);
+    color: var(--rose-soft);
+    text-shadow: 0 0 20px rgba(255, 143, 171, 0.5);
+  }
+  .hero .beating {
+    font-size: 56px;
+    margin-top: 18px;
+    animation: heartbeat 1.3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 143, 171, 0.8));
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.25); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.25); }
+    56% { transform: scale(1); }
+  }
+  .hero .from {
+    margin-top: 8px;
+    font-style: italic;
+    font-size: clamp(17px, 2.2vw, 21px);
+    color: var(--text-dim);
+  }
+  .hero .scroll-down {
+    margin-top: 36px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--gold);
+    opacity: 0.85;
+    animation: bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+
+  /* ---- reveal on scroll ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 1.1s ease, transform 1.1s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---- glass card ---- */
+  .card {
+    max-width: 760px;
+    margin: 0 auto;
+    background: rgba(255, 240, 244, 0.06);
+    border: 1px solid rgba(240, 199, 94, 0.28);
+    border-radius: 22px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+      0 24px 70px rgba(0, 0, 0, 0.45),
+      0 0 60px rgba(240, 199, 94, 0.06);
+    padding: clamp(36px, 6vw, 64px) clamp(26px, 6vw, 60px);
+  }
+
+  .section-pad { padding: 11vh 24px; }
+
+  .fancy-title {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 64px);
+    text-align: center;
+    color: var(--gold);
+    text-shadow: 0 0 26px rgba(240, 199, 94, 0.4);
+    margin-bottom: 40px;
+  }
+
+  /* ---- letter ---- */
+  .letter p {
+    font-size: clamp(19px, 2.5vw, 22px);
+    line-height: 1.9;
+    margin-bottom: 26px;
+    color: var(--text);
+  }
+  .letter .date {
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 16px;
+    text-align: right;
+    margin-bottom: 26px;
+  }
+  .letter .hand {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3em;
+    color: var(--gold);
+  }
+  .letter .scratch {
+    text-decoration: line-through;
+    text-decoration-color: rgba(255, 143, 171, 0.6);
+    opacity: 0.5;
+    margin-right: 6px;
+  }
+  .letter .sig {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: var(--gold);
+    margin-top: 36px;
+    display: inline-block;
+    transform: rotate(-2deg);
+    text-shadow: 0 0 18px rgba(240, 199, 94, 0.4);
+  }
+  .letter .small {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text-dim);
+  }
+  .divider {
+    text-align: center;
+    margin: 30px 0;
+    color: var(--rose);
+    letter-spacing: 14px;
+    font-size: 15px;
+    opacity: 0.8;
+  }
+  .whisper-word {
+    color: var(--rose);
+    border-bottom: 1px dotted rgba(255, 143, 171, 0.6);
+    transition: color 0.25s, text-shadow 0.25s;
+  }
+  .whisper-word:hover {
+    color: var(--gold);
+    text-shadow: 0 0 14px rgba(240, 199, 94, 0.7);
+  }
+
+  /* ---- reasons grid ---- */
+  .reasons {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+  }
+  .reason {
+    background: rgba(255, 240, 244, 0.05);
+    border: 1px solid rgba(255, 143, 171, 0.25);
+    border-radius: 18px;
+    padding: 28px 24px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+  .reason:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    border-color: rgba(240, 199, 94, 0.55);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(240, 199, 94, 0.12);
+  }
+  .reason .emoji { font-size: 34px; display: block; margin-bottom: 12px; }
+  .reason h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .reason p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* ---- promises ---- */
+  .promises { max-width: 640px; margin: 0 auto; }
+  .promise {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 26px;
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.7;
+  }
+  .promise .pin {
+    flex: 0 0 auto;
+    font-size: 22px;
+    margin-top: 2px;
+    filter: drop-shadow(0 0 8px rgba(255, 143, 171, 0.5));
+  }
+
+  /* ---- forgive ---- */
+  .forgive { text-align: center; padding: 8vh 24px 16vh; }
+  .forgive .ask {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(36px, 6vw, 58px);
+    color: var(--cream);
+    text-shadow: 0 0 24px rgba(255, 143, 171, 0.45);
+    margin-bottom: 14px;
+  }
+  .forgive .sub-ask {
+    font-style: italic;
+    font-size: clamp(17px, 2.3vw, 21px);
+    color: var(--text-dim);
+    margin-bottom: 48px;
+  }
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+    min-height: 110px;
+    position: relative;
+  }
+  .yes-btn {
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(21px, 3vw, 27px);
+    font-style: italic;
+    font-weight: 600;
+    color: #3a1020;
+    background: linear-gradient(135deg, #f7d98a 0%, var(--gold) 50%, var(--gold-deep) 100%);
+    border: none;
+    border-radius: 999px;
+    padding: 19px 52px;
+    box-shadow: 0 0 36px rgba(240, 199, 94, 0.5), 0 10px 30px rgba(0, 0, 0, 0.45);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .yes-btn:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 0 56px rgba(240, 199, 94, 0.75), 0 16px 40px rgba(0, 0, 0, 0.5);
+  }
+  .yes-btn .ring-float {
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    transform: translate(-50%, 12px) scale(0.4);
+    font-size: 40px;
+    opacity: 0;
+    transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    filter: drop-shadow(0 0 14px rgba(240, 199, 94, 0.8));
+  }
+  .yes-btn:hover .ring-float {
+    opacity: 1;
+    transform: translate(-50%, -38px) scale(1) rotate(-12deg);
+  }
+  .no-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--text-dim);
+    background: transparent;
+    border: 1px solid rgba(217, 174, 188, 0.4);
+    border-radius: 999px;
+    padding: 14px 34px;
+    transition: transform 0.18s ease, opacity 0.3s ease, font-size 0.3s ease;
+  }
+  .no-note {
+    width: 100%;
+    margin-top: 18px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--rose-soft);
+    min-height: 30px;
+    opacity: 0.9;
+  }
+
+  /* ---- celebration overlay ---- */
+  #after {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+    padding: 30px;
+    background: radial-gradient(ellipse at 50% 35%, rgba(86, 22, 48, 0.96), rgba(26, 6, 14, 0.99));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.6s ease;
+  }
+  #after.show { opacity: 1; pointer-events: auto; }
+  #after .big {
+    font-size: 70px;
+    animation: heartbeat 1.3s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(255, 143, 171, 0.8));
+  }
+  #after h2 {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(44px, 8vw, 76px);
+    background: linear-gradient(120deg, #f7d98a, var(--gold), #fff3cf, var(--gold));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 5s linear infinite;
+    padding-bottom: 10px;
+  }
+  #after p {
+    font-size: clamp(18px, 2.6vw, 23px);
+    font-style: italic;
+    color: var(--text);
+    max-width: 520px;
+    line-height: 1.8;
+  }
+  #after .sig {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: var(--rose-soft);
+    text-shadow: 0 0 18px rgba(255, 143, 171, 0.5);
+  }
+
+  /* ---- music toggle ---- */
+  #music-btn {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 9500;
+    font-family: 'Caveat', cursive;
+    font-size: 17px;
+    color: var(--gold);
+    background: rgba(26, 6, 14, 0.65);
+    border: 1px solid rgba(240, 199, 94, 0.45);
+    border-radius: 999px;
+    padding: 7px 18px 9px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: box-shadow 0.3s;
+  }
+  #music-btn:hover { box-shadow: 0 0 20px rgba(240, 199, 94, 0.4); }
+
+  ::selection { background: rgba(255, 143, 171, 0.45); color: #fff; }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<div id="pooh-cursor">
+  <span class="bear"><span class="bear-emoji">🐻</span><span class="ring-emoji">💍</span></span>
+  <span class="tag">Pooh</span>
+</div>
+<div id="true-dot"></div>
+<div id="whisper">Shahzadi 👑</div>
+
+<button id="music-btn">🎵 play something soft</button>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="crown">👑</div>
+  <p class="pre">to the queen of my whole heart, Umnah</p>
+  <h1>I'm Sorry, My Shahzadi</h1>
+  <h2>from your Pooh, who can't stop thinking about you</h2>
+  <div class="beating">💗</div>
+  <p class="from">i made this with shaking hands at 3am. every petal falling on this page is one more time i wished i could take it back.</p>
+  <div class="scroll-down">scroll down, my love… i have things to say ↓</div>
+</section>
+
+<!-- ================= LETTER ================= -->
+<section class="section-pad">
+  <h2 class="fancy-title reveal">My Letter To You</h2>
+  <div class="card letter reveal">
+    <p class="date">3:47 am — because sleep doesn't come when you're upset with me</p>
+
+    <p>
+      Umnah. <span class="whisper-word">my Shahzadi</span>. i have started this letter so many
+      times. i typed "i'm sorry" and deleted it again and again, because those two words look
+      so small on a screen, and what i did to you was not small.
+    </p>
+
+    <p>
+      so let me say it the way it deserves to be said. <span class="whisper-word">i hurt you</span>.
+      me — the one person who promised you that with him, you'd always be safe. i keep seeing your
+      face from that moment, the exact second it changed, and it breaks something in my chest
+      every single time. you did not deserve that. not from anyone in this world, and least of
+      all from me.
+    </p>
+
+    <p>
+      <span class="scratch">i was just stressed and</span> — no. i won't do that. no excuses.
+      <span class="hand">i was wrong. that is the whole sentence.</span>
+    </p>
+
+    <div class="divider">✦ ❤ ✦</div>
+
+    <p>
+      you're the one who named me <span class="whisper-word">Pooh</span>. you looked at me and
+      saw something soft and warm, something worth a gentle name like that. and then i went and
+      behaved like someone who never deserved it. a Pooh is supposed to be the safest place in
+      your world. i forgot that for one moment — and i will regret that moment for a long time.
+    </p>
+
+    <p>
+      and you… you are <span class="whisper-word">Shahzadi</span> not because of some fairytale.
+      you're a princess because of how you love — fully, fiercely, even when it costs you.
+      because you make my most ordinary days feel like something i want to keep forever.
+      a girl like you should never have to teach her own man how to treat her right.
+      but i am learning, jaan. i promise you i am learning.
+    </p>
+
+    <p>
+      i'll be honest, because you always catch me when i pretend — <span class="whisper-word">i'm scared</span>.
+      i'm scared i put a crack in the one thing i want to spend my whole life inside.
+      i'm scared of a future where i reach for your hand and it isn't there.
+      i don't want that future. i don't want any future that doesn't have you in it,
+      laughing at me, calling me Pooh, ruling my heart like the Shahzadi you are.
+    </p>
+
+    <div class="divider">✦ ❤ ✦</div>
+
+    <p>
+      i'm not asking you to pretend it didn't happen. it did. be hurt. be angry. take your time.
+      make me earn every inch of it back — i will. not with pretty websites and pretty words,
+      but with how i treat you on the tired days, the stressed days, the ordinary tuesdays.
+      that's where i failed you. so that's exactly where i'll prove myself, every single day.
+    </p>
+
+    <p>
+      but please, my love — don't go quiet on me. your silence is the loudest sound i've ever
+      heard. fight with me, scold me, make me sleep facing the wall. anything.
+      <span class="hand">just stay. just stay with me.</span>
+    </p>
+
+    <p>
+      you are the best thing that has ever happened to me — and yes, i'm counting being born.
+    </p>
+
+    <p class="small">
+      (forgive my english where it stumbles. i didn't want to fix it. perfect didn't feel honest.
+      this is just me — your Pooh — missing you so much it physically hurts.)
+    </p>
+
+    <span class="sig">forever your Pooh 🐻</span>
+  </div>
+</section>
+
+<!-- ================= REASONS ================= -->
+<section class="section-pad">
+  <h2 class="fancy-title reveal">What You Are To Me</h2>
+  <div class="reasons">
+    <div class="reason reveal">
+      <span class="emoji">👑</span>
+      <h3>My Shahzadi</h3>
+      <p>not a nickname. a fact. you rule every corner of my heart and i wouldn't have it any other way.</p>
+    </div>
+    <div class="reason reveal">
+      <span class="emoji">🌅</span>
+      <h3>My First Thought</h3>
+      <p>every morning, before my eyes even open properly. it's you. it has been you for a long time now.</p>
+    </div>
+    <div class="reason reveal">
+      <span class="emoji">🏡</span>
+      <h3>My Home</h3>
+      <p>i've learned home isn't a place. it's wherever you're standing, slightly annoyed with me, perfectly beautiful.</p>
+    </div>
+    <div class="reason reveal">
+      <span class="emoji">😂</span>
+      <h3>My Favourite Laugh</h3>
+      <p>the real one — the one you do when you forget to be graceful. i would do anything to hear it right now.</p>
+    </div>
+    <div class="reason reveal">
+      <span class="emoji">🤲</span>
+      <h3>My Answered Prayer</h3>
+      <p>i don't know what good i did to deserve you, but i thank God for you more than i'll ever admit out loud.</p>
+    </div>
+    <div class="reason reveal">
+      <span class="emoji">♾️</span>
+      <h3>My Forever</h3>
+      <p>fiancée now. wife soon, inshAllah. the mother of my children one day. my whole future has your face.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROMISES ================= -->
+<section class="section-pad">
+  <h2 class="fancy-title reveal">My Promises To You</h2>
+  <div class="card promises reveal">
+    <div class="promise"><span class="pin">🌹</span><span>i promise to never let my worst moment speak louder than my love for you again.</span></div>
+    <div class="promise"><span class="pin">🌹</span><span>i promise to listen first — really listen — even when i think i'm right. especially when i think i'm right.</span></div>
+    <div class="promise"><span class="pin">🌹</span><span>i promise that "sorry" from me will always come with changed behaviour, not just soft words.</span></div>
+    <div class="promise"><span class="pin">🌹</span><span>i promise to protect your heart like it's the most precious thing i own — because it is.</span></div>
+    <div class="promise"><span class="pin">🌹</span><span>i promise you'll never have to wonder if you matter to me. i'll make it obvious. every day. loudly.</span></div>
+    <div class="promise"><span class="pin">💍</span><span><strong>and i promise this:</strong> the man who walks with you into our marriage will be better than the man who hurt you. you have my word, Shahzadi.</span></div>
+  </div>
+</section>
+
+<!-- ================= FORGIVE ================= -->
+<section class="forgive">
+  <h2 class="ask reveal">So… Can You Forgive Your Pooh?</h2>
+  <p class="sub-ask reveal">take your time. i'll wait right here. (the bear on your cursor isn't going anywhere either.)</p>
+  <div class="btn-row reveal">
+    <button class="yes-btn" id="yesBtn">
+      <span class="ring-float">💍</span>
+      yes, i forgive you 🥺💗
+    </button>
+    <button class="no-btn" id="noBtn">no 😤</button>
+    <div class="no-note" id="noNote"></div>
+  </div>
+</section>
+
+<!-- ================= AFTER ================= -->
+<div id="after">
+  <div class="big">🐻💗👑</div>
+  <h2>Pooh &amp; Shahzadi — Always</h2>
+  <p>
+    thank you, meri jaan. you have no idea what your forgiveness just did to my heart.
+    i'm going to spend the rest of my life making sure you never regret this.
+    and that ring you kept seeing? it's not a decoration. it's a promise with a date on it.
+  </p>
+  <p style="font-size: 17px; color: var(--text-dim);">now come here. i owe you the longest hug of your life. 🤗</p>
+  <span class="sig">— yours. completely. forever. 🐻💍👑</span>
+</div>
+
+<script>
+(function () {
+  var isTouch = window.matchMedia('(pointer: coarse)').matches;
+  if (isTouch) document.body.classList.add('touch');
+
+  /* ========== stars & bokeh ========== */
+  var starsBox = document.getElementById('stars');
+  for (var s = 0; s < 90; s++) {
+    var st = document.createElement('div');
+    st.className = 'star';
+    var sz = Math.random() * 2.4 + 0.8;
+    st.style.width = sz + 'px';
+    st.style.height = sz + 'px';
+    st.style.left = Math.random() * 100 + '%';
+    st.style.top = Math.random() * 100 + '%';
+    st.style.animationDelay = Math.random() * 3 + 's';
+    st.style.animationDuration = (2.2 + Math.random() * 3) + 's';
+    starsBox.appendChild(st);
+  }
+  var bokehColors = ['rgba(255,143,171,0.55)', 'rgba(240,199,94,0.45)', 'rgba(214,93,134,0.5)'];
+  for (var b = 0; b < 6; b++) {
+    var bo = document.createElement('div');
+    bo.className = 'bokeh';
+    var bs = 120 + Math.random() * 220;
+    bo.style.width = bs + 'px';
+    bo.style.height = bs + 'px';
+    bo.style.left = Math.random() * 90 + '%';
+    bo.style.top = Math.random() * 90 + '%';
+    bo.style.background = bokehColors[b % bokehColors.length];
+    bo.style.animationDelay = (Math.random() * 8) + 's';
+    bo.style.animationDuration = (14 + Math.random() * 10) + 's';
+    document.body.appendChild(bo);
+  }
+
+  /* ========== pooh cursor follows her ========== */
+  var cursor = document.getElementById('pooh-cursor');
+  var dot = document.getElementById('true-dot');
+  var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+  var px = mx, py = my;
+
+  document.addEventListener('mousemove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
+  });
+
+  function followLoop() {
+    px += (mx - px) * 0.09;
+    py += (my - py) * 0.09;
+    cursor.style.transform = 'translate(' + (px + 24) + 'px,' + (py + 28) + 'px) translate(-50%,-50%)';
+    requestAnimationFrame(followLoop);
+  }
+  if (!isTouch) followLoop();
+
+  /* ========== heart trail ========== */
+  var lastHeart = 0;
+  document.addEventListener('mousemove', function (e) {
+    var now = Date.now();
+    if (now - lastHeart < 150) return;
+    lastHeart = now;
+    var h = document.createElement('span');
+    h.className = 'trail-heart';
+    h.textContent = '💗';
+    h.style.left = (e.clientX + (Math.random() * 22 - 11)) + 'px';
+    h.style.top = (e.clientY + (Math.random() * 14 - 2)) + 'px';
+    h.style.fontSize = (11 + Math.random() * 9) + 'px';
+    document.body.appendChild(h);
+    setTimeout(function () { h.remove(); }, 2100);
+  });
+
+  /* ========== whisper "Shahzadi 👑" ========== */
+  var whisper = document.getElementById('whisper');
+  var whisperSel = 'p, h1, h2, h3, .whisper-word, .promise, .reason, .sig';
+  document.addEventListener('mouseover', function (e) {
+    if (e.target.closest && e.target.closest(whisperSel)) whisper.classList.add('show');
+  });
+  document.addEventListener('mouseout', function (e) {
+    if (e.target.closest && e.target.closest(whisperSel)) whisper.classList.remove('show');
+  });
+  document.addEventListener('mousemove', function (e) {
+    whisper.style.left = e.clientX + 'px';
+    whisper.style.top = (e.clientY - 16) + 'px';
+  });
+
+  /* ========== cursor near buttons: ring mode on yes ========== */
+  document.addEventListener('mouseover', function (e) {
+    if (!e.target.closest) return;
+    if (e.target.closest('button')) cursor.classList.add('over-button');
+    if (e.target.closest('#yesBtn')) cursor.classList.add('ring-mode');
+  });
+  document.addEventListener('mouseout', function (e) {
+    if (!e.target.closest) return;
+    if (e.target.closest('button')) cursor.classList.remove('over-button');
+    if (e.target.closest('#yesBtn')) cursor.classList.remove('ring-mode');
+  });
+
+  /* ========== click burst ========== */
+  function burst(x, y, big) {
+    var phrases = ['Pooh loves Shahzadi 💕', '💕', 'Pooh loves Shahzadi 💕', '👑', '💗', 'Pooh loves Shahzadi 💕', '🐻', '✨'];
+    var count = big ? 16 : 8;
+    for (var i = 0; i < count; i++) {
+      (function (i) {
+        var w = document.createElement('span');
+        w.className = 'burst-word';
+        w.textContent = phrases[i % phrases.length];
+        var angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+        var dist = (big ? 150 : 90) + Math.random() * 80;
+        var dx = Math.cos(angle) * dist;
+        var dy = Math.sin(angle) * dist - 45;
+        w.style.left = x + 'px';
+        w.style.top = y + 'px';
+        w.style.fontSize = (14 + Math.random() * (big ? 16 : 9)) + 'px';
+        w.style.transform = 'translate(-50%,-50%) scale(0.3)';
+        w.style.opacity = '0';
+        document.body.appendChild(w);
+        var rot = Math.random() * 32 - 16;
+        w.animate([
+          { transform: 'translate(-50%,-50%) scale(0.3)', opacity: 0 },
+          { transform: 'translate(calc(-50% + ' + dx * 0.5 + 'px), calc(-50% + ' + dy * 0.5 + 'px)) scale(1.08) rotate(' + rot + 'deg)', opacity: 1, offset: 0.3 },
+          { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + (dy - 60) + 'px)) scale(0.9) rotate(' + rot + 'deg)', opacity: 0 }
+        ], { duration: 1600 + Math.random() * 500, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
+        setTimeout(function () { w.remove(); }, 2200);
+      })(i);
+    }
+  }
+  document.addEventListener('click', function (e) { burst(e.clientX, e.clientY, false); });
+  document.addEventListener('touchstart', function (e) {
+    var t = e.touches[0];
+    if (t) burst(t.clientX, t.clientY, false);
+  }, { passive: true });
+
+  /* ========== petals ========== */
+  var petalColors = ['#ff8fab', '#ffc2d1', '#e96a93', '#f0c75e', '#d65d86'];
+  function spawnPetal() {
+    var p = document.createElement('div');
+    p.className = 'petal';
+    var size = 9 + Math.random() * 13;
+    p.style.width = size + 'px';
+    p.style.height = size * 0.85 + 'px';
+    p.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
+    p.style.left = Math.random() * window.innerWidth + 'px';
+    document.body.appendChild(p);
+    var fall = 9000 + Math.random() * 9000;
+    var sway = 70 + Math.random() * 110;
+    var spin = 360 + Math.random() * 540;
+    p.animate([
+      { transform: 'translate(0, -50px) rotate(0deg)' },
+      { transform: 'translate(' + sway + 'px, ' + (window.innerHeight * 0.5) + 'px) rotate(' + spin / 2 + 'deg)' },
+      { transform: 'translate(' + (-sway * 0.4) + 'px, ' + (window.innerHeight + 70) + 'px) rotate(' + spin + 'deg)' }
+    ], { duration: fall, easing: 'linear' });
+    setTimeout(function () { p.remove(); }, fall);
+  }
+  for (var i = 0; i < 12; i++) setTimeout(spawnPetal, Math.random() * 5000);
+  setInterval(spawnPetal, 1100);
+
+  /* ========== scroll reveal ========== */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  /* ========== the "no" button can't be caught ========== */
+  var noBtn = document.getElementById('noBtn');
+  var noNote = document.getElementById('noNote');
+  var dodges = 0;
+  var noLines = [
+    'nope. wrong button, Shahzadi 😌',
+    'it runs because even the button knows we belong together',
+    'Pooh made this button scared of you 🥺',
+    'still no? my heart can\u2019t take it 💔',
+    'okay fine\u2026 the no button has resigned. only love remains 💗'
+  ];
+  function dodge() {
+    dodges++;
+    if (dodges >= 5) {
+      noBtn.style.opacity = '0';
+      noBtn.style.pointerEvents = 'none';
+      noNote.textContent = noLines[4];
+      return;
+    }
+    noBtn.style.position = 'absolute';
+    var row = noBtn.parentElement.getBoundingClientRect();
+    var nx = Math.random() * Math.max(40, row.width - 140);
+    var ny = Math.random() * 90 - 20;
+    noBtn.style.left = nx + 'px';
+    noBtn.style.top = ny + 'px';
+    noBtn.style.fontSize = Math.max(12, 19 - dodges * 2) + 'px';
+    noNote.textContent = noLines[Math.min(dodges - 1, 3)];
+  }
+  noBtn.addEventListener('mouseenter', dodge);
+  noBtn.addEventListener('click', function (e) { e.preventDefault(); dodge(); });
+
+  /* ========== forgive! ========== */
+  var yesBtn = document.getElementById('yesBtn');
+  var after = document.getElementById('after');
+  yesBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var r = yesBtn.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    burst(cx, cy, true);
+    for (var i = 0; i < 30; i++) setTimeout(spawnPetal, i * 80);
+    for (var j = 0; j < 10; j++) {
+      (function (j) {
+        setTimeout(function () {
+          var ring = document.createElement('span');
+          ring.className = 'trail-heart';
+          ring.textContent = j % 2 ? '💍' : '💗';
+          ring.style.fontSize = '26px';
+          ring.style.left = (cx + (Math.random() * 280 - 140)) + 'px';
+          ring.style.top = (cy + (Math.random() * 60 - 90)) + 'px';
+          document.body.appendChild(ring);
+          setTimeout(function () { ring.remove(); }, 2100);
+        }, j * 120);
+      })(j);
+    }
+    setTimeout(function () {
+      after.classList.add('show');
+      // keep celebrating on the final screen
+      var party = setInterval(function () {
+        burst(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.6, false);
+      }, 900);
+      setTimeout(function () { clearInterval(party); }, 8000);
+    }, 1300);
+  });
+
+  /* ========== soft music box (no audio files needed) ========== */
+  var musicBtn = document.getElementById('music-btn');
+  var audioCtx = null, musicOn = false, musicTimer = null;
+  // a gentle, slow music-box melody (note, beats)
+  var melody = [
+    [392, 1], [440, 1], [494, 2], [392, 1], [440, 1], [587, 2],
+    [523, 1], [494, 1], [440, 2], [392, 1], [440, 1], [494, 3],
+    [494, 1], [523, 1], [587, 2], [659, 1], [587, 1], [523, 2],
+    [494, 1], [440, 1], [392, 3], [0, 1]
+  ];
+  function playNote(freq, dur, when) {
+    if (!freq) return;
+    var o = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0, when);
+    g.gain.linearRampToValueAtTime(0.12, when + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur * 0.95);
+    var o2 = audioCtx.createOscillator();
+    var g2 = audioCtx.createGain();
+    o2.type = 'sine';
+    o2.frequency.value = freq * 2;
+    g2.gain.setValueAtTime(0, when);
+    g2.gain.linearRampToValueAtTime(0.04, when + 0.03);
+    g2.gain.exponentialRampToValueAtTime(0.0001, when + dur * 0.7);
+    o.connect(g); g.connect(audioCtx.destination);
+    o2.connect(g2); g2.connect(audioCtx.destination);
+    o.start(when); o.stop(when + dur);
+    o2.start(when); o2.stop(when + dur);
+  }
+  function scheduleMelody() {
+    var beat = 0.42;
+    var t = audioCtx.currentTime + 0.1;
+    var total = 0;
+    melody.forEach(function (n) {
+      playNote(n[0], n[1] * beat * 1.6, t + total * beat);
+      total += n[1];
+    });
+    musicTimer = setTimeout(scheduleMelody, total * beat * 1000);
+  }
+  musicBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!musicOn) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      scheduleMelody();
+      musicOn = true;
+      musicBtn.textContent = '🔇 quiet please';
+    } else {
+      clearTimeout(musicTimer);
+      musicOn = false;
+      musicBtn.textContent = '🎵 play something soft';
+    }
+  });
+})();
+</script>
+</body>
+</html>
